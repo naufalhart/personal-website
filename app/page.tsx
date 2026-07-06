@@ -1,11 +1,236 @@
-import React from 'react';
-import Link from 'next/link';
-import PortfolioCard from "./components/PortfolioCard";
+'use strict';
+'use client';
 
+import React, { useState } from 'react';
+
+// ==========================================
+// 1. DEFINISI INTERFACE / DATA TYPE
+// ==========================================
+interface ExternalLink {
+  label: string;
+  url: string;
+}
+
+interface BadgeConfig {
+  text: string;
+  type?: 'blue' | 'purple' | 'emerald' | 'neutral';
+}
+
+interface PortfolioItemData {
+  id: string;
+  title: string;
+  subtitle?: string;
+  date?: string;
+  description?: string;
+  bullets?: string[];
+  badge?: BadgeConfig;
+  links?: ExternalLink[];
+}
+
+// ==========================================
+// 2. REUSABLE PORTFOLIO CARD COMPONENT
+// ==========================================
+interface PortfolioCardProps extends Omit<PortfolioItemData, 'id'> {
+  onClick: () => void;
+}
+
+function PortfolioCard({
+  title,
+  subtitle,
+  date,
+  description,
+  bullets,
+  badge,
+  links = [],
+  onClick
+}: PortfolioCardProps) {
+  
+  const getBadgeStyles = (type = 'neutral') => {
+    switch (type) {
+      case 'blue': return 'bg-blue-50 text-blue-700 border-blue-200/50';
+      case 'purple': return 'bg-purple-50 text-purple-700 border-purple-200/50';
+      case 'emerald': return 'bg-emerald-50 text-emerald-700 border-emerald-200/50';
+      default: return 'bg-neutral-100 text-neutral-600 border-neutral-200/50';
+    }
+  };
+
+  return (
+    <div 
+      onClick={onClick}
+      className="group block bg-white rounded-xl border border-neutral-200/80 shadow-xs hover:border-neutral-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 p-5 md:p-6 cursor-pointer"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div className="space-y-1">
+          {badge && (
+            <span className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md font-mono border ${getBadgeStyles(badge.type)}`}>
+              {badge.text}
+            </span>
+          )}
+          <h3 className="font-medium text-neutral-900 text-base md:text-lg group-hover:text-blue-600 transition-colors">
+            {title}
+          </h3>
+          {subtitle && <p className="text-neutral-600 text-sm mt-0.5">{subtitle}</p>}
+          {date && <p className="text-xs font-mono text-neutral-400 mt-1">{date}</p>}
+        </div>
+        <span className="text-neutral-400 group-hover:text-blue-600 p-1.5 rounded-lg transition-colors shrink-0 flex items-center gap-0.5 text-xs font-mono">
+          Detail 
+          <svg className="w-3.5 h-3.5 animate-pulse" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+          </svg>
+        </span>
+      </div>
+
+      {description && (
+        <p className="text-sm text-neutral-600 leading-relaxed mt-3 line-clamp-2">{description}</p>
+      )}
+
+      {links.length > 0 && (
+        <div className="mt-4 pt-3 border-t border-neutral-100 flex flex-wrap gap-2">
+          {links.map((link, idx) => (
+            <span
+              key={idx}
+              className="inline-flex items-center gap-1.5 text-xs font-mono bg-neutral-50 text-neutral-500 px-2.5 py-1 rounded-md border border-neutral-200/60"
+            >
+              {link.label}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ==========================================
+// 3. DINAMIS POP-UP / MODAL COMPONENT
+// ==========================================
+interface PortfolioModalProps {
+  item: PortfolioItemData | null;
+  onClose: () => void;
+}
+
+function PortfolioModal({ item, onClose }: PortfolioModalProps) {
+  if (!item) return null;
+
+  const getBadgeStyles = (type = 'neutral') => {
+    switch (type) {
+      case 'blue': return 'bg-blue-50 text-blue-700 border-blue-200/50';
+      case 'purple': return 'bg-purple-50 text-purple-700 border-purple-200/50';
+      case 'emerald': return 'bg-emerald-50 text-emerald-700 border-emerald-200/50';
+      default: return 'bg-neutral-100 text-neutral-600 border-neutral-200/50';
+    }
+  };
+
+  const renderLinkIcon = (label: string) => {
+    const lowerLabel = label.toLowerCase();
+    if (lowerLabel.includes('doi')) {
+      return (
+        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+        </svg>
+      );
+    }
+    if (lowerLabel.includes('github') || lowerLabel.includes('code') || lowerLabel.includes('repo')) {
+      return (
+        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+        </svg>
+      );
+    }
+    return (
+      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+      </svg>
+    );
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+      {/* Backdrop Backdrop penggelap layar belakang */}
+      <div 
+        className="fixed inset-0 bg-neutral-900/40 backdrop-blur-xs transition-opacity animate-fade-in"
+        onClick={onClose}
+      />
+
+      {/* Konten Utama Card Pop-up */}
+      <div className="relative bg-white w-full max-w-xl rounded-2xl border border-neutral-200 shadow-xl p-6 md:p-8 overflow-hidden z-10 animate-slide-up max-h-[90vh] flex flex-col justify-between">
+        
+        {/* Tombol Close silang di pojok kanan atas */}
+        <button 
+          onClick={onClose}
+          className="absolute top-4 right-4 text-neutral-400 hover:text-neutral-600 p-1.5 rounded-lg hover:bg-neutral-50 transition-colors"
+        >
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        {/* Scrollable Area */}
+        <div className="overflow-y-auto pr-1 space-y-4">
+          <div>
+            {item.badge && (
+              <span className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md font-mono border mb-2 ${getBadgeStyles(item.badge.type)}`}>
+                {item.badge.text}
+              </span>
+            )}
+            <h2 className="text-xl md:text-2xl font-semibold text-neutral-900 tracking-tight leading-snug">
+              {item.title}
+            </h2>
+            {item.subtitle && <p className="text-neutral-600 font-medium text-sm mt-1">{item.subtitle}</p>}
+            {item.date && <p className="text-xs font-mono text-neutral-400 mt-1">{item.date}</p>}
+          </div>
+
+          {item.description && (
+            <p className="text-sm md:text-base text-neutral-600 leading-relaxed pt-2 border-t border-neutral-100">
+              {item.description}
+            </p>
+          )}
+
+          {item.bullets && item.bullets.length > 0 && (
+            <ul className="space-y-2.5 text-sm text-neutral-600 list-none pl-0 pt-2">
+              {item.bullets.map((bullet, idx) => (
+                <li key={idx} className="flex items-start gap-3">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-500 mt-2 shrink-0" />
+                  <span className="leading-relaxed">{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {/* Bagian Tautan Eksternal Terisolasi di Bawah Pop-up */}
+        {item.links && item.links.length > 0 && (
+          <div className="mt-6 pt-4 border-t border-neutral-100 flex flex-wrap gap-2">
+            {item.links.map((link, idx) => (
+              <a
+                key={idx}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono bg-neutral-50 hover:bg-neutral-100 text-neutral-600 hover:text-blue-600 px-3 py-1.5 rounded-md border border-neutral-200/60 transition-all shadow-2xs"
+              >
+                {renderLinkIcon(link.label)}
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// 4. MAIN ACADEMIC PORTFOLIO COMPONENT
+// ==========================================
 export default function AcademicPortfolio() {
+  // State khusus untuk memantau data item apa yang sedang dibuka di pop-up modal
+  const [activeModalItem, setActiveModalItem] = useState<PortfolioItemData | null>(null);
+
+  const openModal = (item: PortfolioItemData) => setActiveModalItem(item);
+  const closeModal = () => setActiveModalItem(null);
+
   return (
     <div className="min-h-screen bg-neutral-50 text-neutral-800 antialiased font-sans selection:bg-blue-50 selection:text-blue-700">
-      {/* Top ambient glow decorator */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-40 bg-gradient-to-b from-blue-50/40 via-transparent to-transparent pointer-events-none" />
 
       <div className="relative max-w-4xl mx-auto px-6 py-12 md:py-20">
@@ -34,36 +259,19 @@ export default function AcademicPortfolio() {
                 <svg className="w-4 h-4 text-neutral-400 group-hover:text-blue-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
                 </svg>
-                LinkedIn: Naufal Hartono
+                LinkedIn
               </a>
-              <a 
-                href="/cv.pdf" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="flex items-center gap-1.5 hover:text-blue-600 transition-colors group"
-              >
-              {/* Icon SVG bergaya Dokumen/CV Resmi */}
-              <svg 
-                className="w-4 h-4 text-neutral-400 group-hover:text-blue-600 transition-colors" 
-                xmlns="http://www.w3.org/2000/svg" 
-                fill="none" 
-                viewBox="0 0 24 24" 
-                strokeWidth="2" 
-                stroke="currentColor"
-              >
-                <path 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
-                  d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" 
-                />
-              </svg>
-              <span>Curriculum Vitae</span>
-            </a>
+              <a href="/prometheusCV.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors group">
+                <svg className="w-4 h-4 text-neutral-400 group-hover:text-blue-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                </svg>
+                <span>Curriculum Vitæ</span>
+              </a>
             </div>
           </div>
 
           {/* Research Interests Brief */}
-          <div className="group mt-8 bg-white p-4 rounded-xl border border-purple-200/80 shadow-xs hover:border-neutral-300 hover:shadow-md transition-all duration-200 cursor-default">
+          <div className="group mt-8 bg-white p-4 rounded-xl border border-purple-200/80 shadow-xs hover:border-neutral-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-default">
             <h2 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 font-mono mb-2 flex items-center gap-2 group-hover:text-purple-600 transition-colors">
               <svg className="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6.429 9.75 2.25 12l4.179 2.25m-4.179-2.25 8.179-4.417m-8.179 4.417 8.179 4.417m11.572-4.417-4.179-2.25m4.179 2.25-4.179 2.25m4.179-2.25-8.179-4.417m8.179 4.417-8.179 4.417M12 4.958 19.82 9.18 12 13.403 4.18 9.18 12 4.958Zm0 8.445 7.82 4.222L12 21.847 4.18 17.625l7.82-4.222Z" />
@@ -89,20 +297,39 @@ export default function AcademicPortfolio() {
             </h2>
             <div className="grid grid-cols-1 gap-4">
               <PortfolioCard
-                href="/education/upm"
                 title="Universiti Putra Malaysia"
                 subtitle="B.Sc. in Computer Science"
                 date="Oct. 2024 - Present"
-                description="CGPA: 3.740"
+                description="Currently undertaking advanced study in core computer science tracks. Maintaining top academic marks."
+                bullets={["CGPA: 3.740", "Focused on Network Technology & Systems."]}
+                onClick={() => openModal({
+                  id: 'upm',
+                  title: "Universiti Putra Malaysia",
+                  subtitle: "B.Sc. in Computer Science",
+                  date: "Oct. 2024 - Present",
+                  description: "Enrolled in the Faculty of Computer Science and Information Technology, pursuing a specialized track in computing foundations and computer networks.",
+                  bullets: ["CGPA: 3.740", "Active coursework includes Data Structures, Discrete Mathematics, and Network Communication infrastructure."]
+                })}
               />
 
               <PortfolioCard
-  href="/education/oth"
-  title="OTH Regensburg, Germany"
-  subtitle="Semester Exchange in Informatics and Mathematics"
-  date="Mar. 2026 – Jul. 2026"
-  description="Courses taken: Quantum Computing, Linear Algebra, Calculus II, Cryptography."
-/>
+                title="OTH Regensburg, Germany"
+                subtitle="Semester Exchange in Informatics and Mathematics"
+                date="Mar. 2026 – Jul. 2026"
+                description="International exchange semester focusing on advanced quantum software architectures and foundational modern cryptography."
+                onClick={() => openModal({
+                  id: 'oth',
+                  title: "OTH Regensburg, Germany",
+                  subtitle: "Semester Exchange in Informatics and Mathematics",
+                  date: "Mar. 2026 – Jul. 2026",
+                  description: "Completed an academic international exchange semester in Bavaria, Germany, integrated within the departments of Informatics and Mathematics.",
+                  bullets: [
+                    "Quantum Computing: Studied quantum gates, entanglement fidelity, and circuit design principles.",
+                    "Cryptography: Analyzed symmetric, asymmetric encryption protocols, and Elliptic Curve mathematics.",
+                    "Linear Algebra & Calculus II: Explored technical vector space models and mathematical foundations required for quantum theory."
+                  ]
+                })}
+              />
             </div>
           </section>
 
@@ -115,45 +342,42 @@ export default function AcademicPortfolio() {
               Publications
             </h2>
             <div className="grid grid-cols-1 gap-4">
-              <Link href="/publications/quantum-entanglement" className="group block p-5 bg-white rounded-xl border border-neutral-200/80 shadow-xs hover:border-neutral-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md font-mono">
-                      Independent Article
-                    </span>
-                    <h3 className="font-medium text-neutral-900 text-base group-hover:text-blue-600 transition-colors">
-                      &ldquo;What does Quantum Entanglement do to Quantum Computing&rdquo;
-                    </h3>
-                    <p className="text-xs text-neutral-400 font-mono">N. Hartono &bull; Jul. 2026</p>
-                  </div>
-                  <span className="text-neutral-400 group-hover:text-blue-600 p-1.5 rounded-lg transition-all shrink-0 flex items-center gap-0.5 text-xs font-mono">
-                    Detail 
-                    <svg className="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                    </svg>
-                  </span>
-                </div>
-              </Link>
+              <PortfolioCard
+                badge={{ text: "Independent Article", type: "blue" }}
+                title='"What does Quantum Entanglement do to Quantum Computing"'
+                date="Jul. 2026"
+                description="An analytical paper investigating quantum mechanical properties and their algorithmic speedup impacts."
+                links={[{ label: "DOI", url: "https://doi.org/10.5281/zenodo.21202071" }]}
+                onClick={() => openModal({
+                  id: 'pub-quantum',
+                  badge: { text: "Independent Article", type: "blue" },
+                  title: '"What does Quantum Entanglement do to Quantum Computing"',
+                  date: "Jul. 2026",
+                  description: "This independent research article provides an structured review of quantum entanglement dynamics, analyzing how Bell states, superposition, and quantum correlation act as the fundamental power source driving computational speedups in quantum hardware systems.",
+                  bullets: [
+                    "Author: Naufal Hartono",
+                    "Framework: Explores structural algorithms and state space models.",
+                    "Open-access indexing available via Zenodo repository infrastructure."
+                  ],
+                  links: [{ label: "DOI Digital Identifier", url: "https://doi.org/10.5281/zenodo.21202071" }]
+                })}
+              />
 
-              <Link href="/publications/telecommunication" className="group block p-5 bg-white rounded-xl border border-neutral-200/80 shadow-xs hover:border-neutral-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider bg-purple-50 text-purple-700 px-2 py-0.5 rounded-md font-mono">
-                      Independent Book
-                    </span>
-                    <h3 className="font-medium text-neutral-900 text-base group-hover:text-purple-600 transition-colors">
-                      Telecommunication and Network Technology
-                    </h3>
-                    <p className="text-xs text-neutral-400 font-mono">N. Hartono &bull; 2026</p>
-                  </div>
-                  <span className="text-neutral-400 group-hover:text-purple-600 p-1.5 rounded-lg transition-all shrink-0 flex items-center gap-0.5 text-xs font-mono">
-                    Detail 
-                    <svg className="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                    </svg>
-                  </span>
-                </div>
-              </Link>
+              <PortfolioCard
+                badge={{ text: "Independent Book", type: "purple" }}
+                title="Telecommunication and Network Technology"
+                date="2026"
+                description="Comprehensive written overview detailing modern networking paradigms and telecommunication infrastructures."
+                links={[{ label: "DOI", url: "https://doi.org/10.5281/zenodo.21202180" }]}
+                onClick={() => openModal({
+                  id: 'pub-tele',
+                  badge: { text: "Independent Book", type: "purple" },
+                  title: "Telecommunication and Network Technology",
+                  date: "2026",
+                  description: "A comprehensive reference book detailing theoretical foundations and engineering parameters across telecommunication layers and computer network routing technologies.",
+                  links: [{ label: "DOI Link", url: "https://doi.org/10.5281/zenodo.21202180" }]
+                })}
+              />
             </div>
           </section>
 
@@ -165,19 +389,27 @@ export default function AcademicPortfolio() {
               </svg>
               Research Experience
             </h2>
-            <Link href="/research/bell-state" className="group block bg-white rounded-xl border border-neutral-200/80 shadow-xs p-6 hover:border-neutral-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-              <div>
-                <div className="space-y-1.5">
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md font-mono">
-                      Independent Research
-                    </span>
-                    <h3 className="font-medium text-neutral-900 text-base group-hover:text-blue-600 transition-colors">
-                      Investigation of Bell State Fidelity using IBM Quantum Hardware
-                    </h3>
-                    <p className="text-xs text-neutral-400 font-mono">Jul. 2026</p>
-                  </div>
-              </div>
-            </Link>
+            <PortfolioCard
+              badge={{ text: "Independent Research", type: "blue" }}
+              title="Investigation of Bell State Fidelity using IBM Quantum Hardware"
+              date="Jul. 2026"
+              description="Empirical project analyzing state noise and fidelity distributions on absolute quantum processors via IBM Cloud."
+              links={[{ label: "GitHub Repository", url: "https://github.com/naufalhart" }]}
+              onClick={() => openModal({
+                id: 'res-bell',
+                badge: { text: "Independent Research", type: "blue" },
+                title: "Investigation of Bell State Fidelity using IBM Quantum Hardware",
+                date: "Jul. 2026",
+                description: "An empirical investigation analyzing environmental decoherence and quantum gate noise inside actual quantum processing units (QPUs).",
+                bullets: [
+                  "Designed and compiled parametrized Bell-state circuits within the IBM Qiskit orchestration framework.",
+                  "Executed hardware experiments across diverse topologies including simulators, noise models, and physical superconducting chips.",
+                  "Processed statistical data outputs, evaluated error distributions, and mapped state fidelity graphs.",
+                  "Assembled structural documentation using LaTeX notation rules."
+                ],
+                links: [{ label: "GitHub Code Base", url: "https://github.com/naufalhart" }]
+              })}
+            />
           </section>
 
           {/* TECHNICAL SKILLS (STATIC) */}
@@ -211,22 +443,27 @@ export default function AcademicPortfolio() {
               </svg>
               Teaching
             </h2>
-            <Link href="/teaching/ccs3200" className="group block bg-white rounded-xl border border-neutral-200/80 shadow-xs p-5 hover:border-neutral-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-              <div className="flex justify-between items-baseline">
-                <h3 className="font-medium text-neutral-900 text-sm group-hover:text-blue-600 transition-colors">CCS3200 Discrete Structure</h3>
-                  <span className="text-xs font-mono bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md">Volunteer</span>
-              </div>
-              <p className="text-xs text-neutral-400 font-mono mt-0.5">Jan. 2026</p>
-              <p className="text-xs text-neutral-600 leading-relaxed mt-2">
-                Conducted final exam review sessions for freshman students. Focused on foundational topics including logical gates, mathematical induction proofs, permutations, graphs, and state diagrams.
-              </p>
-            </Link>
+            <PortfolioCard
+              badge={{ text: "Volunteer", type: "emerald" }}
+              title="CCS3200 Discrete Structure"
+              date="Jan. 2026"
+              description="Conducted rigorous final exam preparation tutorials covering boolean gates, inductive proofs, and permutations."
+              onClick={() => openModal({
+                id: 'teach-discrete',
+                badge: { text: "Volunteer Tutor", type: "emerald" },
+                title: "CCS3200 Discrete Structure",
+                date: "Jan. 2026",
+                description: "Organized and facilitated dedicated review and problem-solving workshops for freshman computer science students prior to final evaluation blocks.",
+                bullets: [
+                  "Revisited propositional logic, gate circuits, and structural mathematical induction.",
+                  "Solved complex tracking structures across graphs, network permutations, combinatorics, and state diagrams."
+                ]
+              })}
+            />
           </section>
 
-          {/* TWO COLUMN ROW: HONORS (LEFT) & ORGANIZATIONS (RIGHT) */}
+          {/* TWO COLUMN ROW: HONORS & ORGANIZATIONS */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            {/* HONORS SECTION (LEFT) */}
             <section>
               <h2 className="text-lg font-medium text-neutral-900 mb-4 flex items-center gap-2 border-b border-neutral-200 pb-2">
                 <svg className="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
@@ -234,21 +471,20 @@ export default function AcademicPortfolio() {
                 </svg>
                 Honors
               </h2>
-              <div className="flex flex-col gap-4">
-                <Link href="/honors/deans-list" className="group block bg-white rounded-xl border border-neutral-200/80 shadow-xs p-5 hover:border-neutral-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 h-full">
-                  <div className="flex items-start gap-3">
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-500 mt-2 shrink-0" />
-                    <div>
-                      <p className="font-medium text-neutral-900 group-hover:text-blue-600 transition-colors">Dean&apos;s List Award</p>
-                      <p className="text-xs text-neutral-500 mt-1">2nd & 3rd Semester</p>
-                      <p className="text-[11px] text-neutral-400 font-mono mt-2">Universiti Putra Malaysia &bull; 2025</p>
-                    </div>
-                  </div>
-                </Link>
-              </div>
+              <PortfolioCard
+                title="Dean's List Award"
+                subtitle="2nd & 3rd Semester"
+                date="Universiti Putra Malaysia • 2025"
+                onClick={() => openModal({
+                  id: 'hon-deans',
+                  title: "Dean's List Award",
+                  subtitle: "Faculty of Computer Science and Information Technology",
+                  date: "2025",
+                  description: "Awarded academic excellence honors consecutively during the second and third semesters at Universiti Putra Malaysia for maintaining an active outstanding GPA."
+                })}
+              />
             </section>
 
-            {/* ORGANIZATION SECTION (RIGHT) */}
             <section>
               <h2 className="text-lg font-medium text-neutral-900 mb-4 flex items-center gap-2 border-b border-neutral-200 pb-2">
                 <svg className="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
@@ -256,20 +492,19 @@ export default function AcademicPortfolio() {
                 </svg>
                 Organizations
               </h2>
-              <div className="flex flex-col gap-4">
-                <Link href="/organizations/ieee" className="group block bg-white rounded-xl border border-neutral-200/80 shadow-xs p-5 hover:border-neutral-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 h-full">
-                  <div className="flex items-start gap-3">
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-500 mt-2 shrink-0" />
-                    <div>
-                      <p className="font-medium text-neutral-900 group-hover:text-blue-600 transition-colors">Undergraduate Member</p>
-                      <p className="text-xs text-neutral-500 mt-1">IEEE Computer Society</p>
-                      <p className="text-[11px] text-neutral-400 font-mono mt-2">Jun. 2025 – Present</p>
-                    </div>
-                  </div>
-                </Link>
-              </div>
+              <PortfolioCard
+                title="Undergraduate Member"
+                subtitle="IEEE Computer Society"
+                date="Jun. 2025 – Present"
+                onClick={() => openModal({
+                  id: 'org-ieee',
+                  title: "Undergraduate Member",
+                  subtitle: "IEEE Computer Society",
+                  date: "Jun. 2025 – Present",
+                  description: "Affiliated student branch member engaging with computing professionals, technological standards, and international research structures in theoretical and applied computing domains."
+                })}
+              />
             </section>
-
           </div>
 
         </main>
@@ -278,6 +513,12 @@ export default function AcademicPortfolio() {
         <footer className="mt-20 pt-6 border-t border-neutral-200 text-center text-xs font-mono text-neutral-400">
           <p>Curriculum Vitae &bull; Last update: 5 Jul. 2026</p>
         </footer>
+
+        {/* REUSABLE DYNAMIC MODAL LAYER */}
+        <PortfolioModal 
+          item={activeModalItem} 
+          onClose={closeModal} 
+        />
 
       </div>
     </div>
