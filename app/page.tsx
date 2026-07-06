@@ -192,7 +192,6 @@ function PortfolioModal({ item, onClose }: PortfolioModalProps) {
           
           {/* IMAGE SLIDER SECTION */}
           {item.images && item.images.length > 0 && (
-            // ganti h-64 md:h-80 ke aspect-square kalo mau kotak
             <div className="relative group/slider w-full h-64 md:h-80 rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200/60 shadow-inner">
               <img 
                 src={item.images[currentImgIndex]} 
@@ -203,15 +202,28 @@ function PortfolioModal({ item, onClose }: PortfolioModalProps) {
               {/* Tombol Navigasi Slider (Hanya muncul jika > 1 foto) */}
               {item.images.length > 1 && (
                 <>
-                  <button onClick={prevImg} className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 shadow-md text-neutral-700 hover:bg-blue-600 hover:text-white transition-all opacity-0 group-hover/slider:opacity-100">
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth="3" stroke="currentColor"><path d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+                  {/* Tombol Kiri (Prev) */}
+                  <button 
+                    onClick={prevImg} 
+                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/95 shadow-md text-neutral-700 hover:bg-blue-600 hover:text-white transition-all z-20 block md:opacity-0 md:group-hover/slider:opacity-100"
+                  >
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth="3" stroke="currentColor">
+                      <path d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
                   </button>
-                  <button onClick={nextImg} className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 shadow-md text-neutral-700 hover:bg-blue-600 hover:text-white transition-all opacity-0 group-hover/slider:opacity-100">
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth="3" stroke="currentColor"><path d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                  
+                  {/* Tombol Kanan (Next) */}
+                  <button 
+                    onClick={nextImg} 
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/95 shadow-md text-neutral-700 hover:bg-blue-600 hover:text-white transition-all z-20 block md:opacity-0 md:group-hover/slider:opacity-100"
+                  >
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth="3" stroke="currentColor">
+                      <path d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                    </svg>
                   </button>
                   
                   {/* Indikator Titik Slider */}
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 px-3 py-1.5 rounded-full bg-black/20 backdrop-blur-md">
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 px-3 py-1.5 rounded-full bg-black/20 backdrop-blur-md z-20">
                     {item.images.map((_, i) => (
                       <div key={i} className={`h-1.5 rounded-full transition-all ${i === currentImgIndex ? 'w-4 bg-white' : 'w-1.5 bg-white/50'}`} />
                     ))}
@@ -237,8 +249,8 @@ function PortfolioModal({ item, onClose }: PortfolioModalProps) {
             </div>
 
             {item.description && (
-              <p className="text-sm md:text-base text-neutral-600 leading-relaxed pt-4 border-t border-neutral-100 italic">
-                &ldquo;{item.description}&rdquo;
+              <p className="text-sm md:text-base text-neutral-600 leading-relaxed pt-4 border-t border-neutral-100">
+                {item.description}
               </p>
             )}
 
@@ -321,7 +333,7 @@ export default function AcademicPortfolio() {
                 </svg>
                 LinkedIn
               </a>
-              <a href="/prometheusCV.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors group">
+              <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors group">
                 <svg className="w-4 h-4 text-neutral-400 group-hover:text-blue-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                 </svg>
@@ -360,37 +372,49 @@ export default function AcademicPortfolio() {
                 title="OTH Regensburg, Germany"
                 subtitle="Semester Exchange in Informatics and Mathematics"
                 date="Mar. 2026 – Jul. 2026"
-                description="International academic residency focused on quantum system architecture and information theory."
+                description="Course taken: Quantum Computing, Information Security, Mathematics for Engineers 2, Web Technology Project"
                 images={["oth1.JPEG"]}
                 onClick={() => openModal({
                   id: 'oth',
                   title: "OTH Regensburg, Germany",
                   subtitle: "Semester Exchange in Informatics and Mathematics",
                   date: "Mar. 2026 – Jul. 2026",
-                  description: "Completed an academic international exchange semester in Bavaria, Germany, integrated within the departments of Informatics and Mathematics.",
+                  description: "Completed an academic international exchange semester in Bavaria, Germany. Knowledge learned from the time in Technische Hochschule include:",
                   bullets: [
-                    "Quantum Computing: Studied quantum gates, entanglement fidelity, and circuit design principles.",
+                    "Quantum Computing: Studied the mathematical foundations, quantum gates, superposition, quantum entanglement, and circuit design principles.",
                     "Cryptography: Analyzed symmetric, asymmetric encryption protocols, and Elliptic Curve mathematics.",
                     "Linear Algebra & Calculus II: Explored technical vector space models and mathematical foundations required for quantum theory."
                   ],
-                  images: ["oth1.JPEG"]
+                  images: ["oth1.JPEG", "oth2.JPEG"]
                 })}
               />
 
               <PortfolioCard
-                title="Universiti Putra Malaysia"
-                subtitle="B.Sc. in Computer Science"
+                title="Universiti Putra Malaysia, Malaysia"
+                subtitle="B. Sc. in Computer Science"
                 date="Oct. 2024 - Present"
-                description="Core academic path with distinction in computing principles and network technologies."
-                images={["upm1.JPEG"]}
+                description="CGPA: 3.740"
+                images={["upm3.jpg"]}
                 onClick={() => openModal({
                   id: 'upm',
                   title: "Universiti Putra Malaysia",
                   subtitle: "B.Sc. in Computer Science",
                   date: "Oct. 2024 - Present",
-                  description: "Currently enrolled in the Faculty of Computer Science and Information Technology, specializing in Network Technology.",
-                  bullets: ["CGPA: 3.740", "Distinction in Discrete Structures and Algorithm Analysis."],
-                  images: ["upm1.JPEG"]
+                  description: "Course taken:",
+                  bullets: [
+                    "CCS3003 Discrete Structure (4.00 / 4.00)",
+                    "CCS3100 Problem Solving and Programming Concept (4.00 / 4.00)",
+                    "CCS3101 Object-Oriented Programming (4.00 / 4.00)",
+                    "CCS3200 Computer Organization and Architecture (3.50 / 4.00)",
+                    "CND3200 Computer Network and Communication (4.00 / 4.00)",
+                    "SSW4202 Ethics in Computing (4.00 / 4.00)",
+                    "CCS3104 Advanced Programming (4.00 / 4.00)",
+                    "CCS3202 Data Structure and Algorithm (3.50 / 4.00)",
+                    "CCS3300 Operating Systems (4.00 / 4.00)",
+                    "CCS34000 Database Principles (4.00 / 4.00)",
+                    "SSW3001 Software Engineering (4.00 / 4.00)",
+                  ],
+                  images: ["upm3.jpg", "upm2.JPEG", "upm1.JPEG"]
                 })}
               />
             </div>
@@ -406,15 +430,15 @@ export default function AcademicPortfolio() {
             </h2>
             <div className="grid grid-cols-1 gap-4">
               <PortfolioCard
-                badge={{ text: "Independent Article", type: "blue" }}
-                title='"What does Quantum Entanglement do to Quantum Computing"'
-                date="Jul. 2026"
-                description="An analytical paper investigating quantum mechanical properties and their algorithmic speedup impacts."
-                links={[{ label: "DOI", url: "https://doi.org/10.5281/zenodo.21202071" }]}
+                badge={{ text: "Independent Article", type: "emerald" }}
+                title="What does Quantum Entanglement do to Quantum Computing"
+                date="Jul. 2026 (Ongoing)"
+                description="An analytical paper investigating the behavior of quantum computer state during entanglement phenomena by replicating real quantum hardware."
+                links={[{ label: "Simulation Code Available", url: "https://doi.org/10.5281/zenodo.21202071" }]}
                 images={["research1.png"]}
                 onClick={() => openModal({
                   id: 'pub-quantum',
-                  badge: { text: "Independent Article", type: "blue" },
+                  badge: { text: "Independent Article", type: "emerald" },
                   title: '"What does Quantum Entanglement do to Quantum Computing"',
                   date: "Jul. 2026",
                   description: "This independent research article provides an structured review of quantum entanglement dynamics, analyzing how Bell states, superposition, and quantum correlation act as the fundamental power source driving computational speedups in quantum hardware systems.",
@@ -429,18 +453,29 @@ export default function AcademicPortfolio() {
               />
 
               <PortfolioCard
-                badge={{ text: "Independent Book", type: "purple" }}
-                title="Telecommunication and Network Technology"
-                date="2026"
-                description="Comprehensive written overview detailing modern networking paradigms and telecommunication infrastructures."
-                links={[{ label: "DOI", url: "https://doi.org/10.5281/zenodo.21202180" }]}
+                badge={{ text: "Independent Book", type: "emerald" }}
+                title="Telecommunication and Network Technology: A Student Perspective"
+                date="Jun. 2026"
+                description="A structured set of lecture-based notes developed during my study of CND3200 (Computer Network and Communication)."
+                links={[{ label: "DOI Link", url: "https://doi.org/10.5281/zenodo.21202180" }]}
                 images={["teleco1.png"]}
                 onClick={() => openModal({
                   id: 'pub-tele',
-                  badge: { text: "Independent Book", type: "purple" },
+                  badge: { text: "Independent Book", type: "emerald" },
                   title: "Telecommunication and Network Technology",
-                  date: "2026",
-                  description: "A comprehensive reference book detailing theoretical foundations and engineering parameters across telecommunication layers and computer network routing technologies.",
+                  date: "Jun. 2026",
+                  description: "A comprehensive reference book detailing theoretical foundations and engineering parameters across telecommunication layers and computer network routing technologies. Topics covered include:",
+                  bullets: [
+                    "Fundamentals of telecommunication and network structures",
+                    "OSI model and layered communication systems",
+                    "Signal processing basics",
+                    "Multiplexing techniques (FDM, WDM, TDM)",
+                    "Data link layer concepts (flow, error, access control)",
+                    "Error detection and correction",
+                    "LAN, wireless networks, Bluetooth",
+                    "Network layer concepts (IPv4, subnetting, routing)",
+                    "Transport layer fundamentals"
+                  ],
                   links: [{ label: "DOI Link", url: "https://doi.org/10.5281/zenodo.21202180" }],
                   images: ["teleco1.png", "teleco2.png"]
                 })}
@@ -460,7 +495,7 @@ export default function AcademicPortfolio() {
               badge={{ text: "Independent Research", type: "blue" }}
               title="Investigation of Bell State Fidelity using IBM Quantum Hardware"
               date="Jul. 2026"
-              description="Empirical project analyzing state noise and fidelity distributions on absolute quantum processors via IBM Cloud."
+              description="Empirical project analyzing state noise and fidelity distributions on absolute quantum computer via IBM quantum simulator."
               links={[{ label: "GitHub Repository", url: "https://github.com/naufalhart" }]}
               images={["quantum1.png"]}
               onClick={() => openModal({
@@ -475,7 +510,7 @@ export default function AcademicPortfolio() {
                   "Processed statistical data outputs, evaluated error distributions, and mapped state fidelity graphs.",
                   "Assembled structural documentation using LaTeX notation rules."
                 ],
-                links: [{ label: "GitHub Code Base", url: "https://github.com/naufalhart" }],
+                links: [{ label: "GitHub Repository", url: "https://github.com/naufalhart" }],
                 images: ["quantum1.png"]
               })}
             />
@@ -493,7 +528,7 @@ export default function AcademicPortfolio() {
               {[
                 { title: "Languages", tech: "Java, Python" },
                 { title: "Quantum", tech: "Qiskit" },
-                { title: "Computing", tech: "Matlab" },
+                { title: "Scientific Computing", tech: "Matlab" },
                 { title: "Tools", tech: "Git, LaTeX" }
               ].map((item) => (
                 <div key={item.title} className="group p-4 bg-white rounded-xl border border-neutral-200/80 shadow-xs hover:border-neutral-300 hover:shadow-md transition-all duration-200 cursor-default">
@@ -520,7 +555,7 @@ export default function AcademicPortfolio() {
               images={["teaching1.jpeg"]}
               onClick={() => openModal({
                 id: 'teach-discrete',
-                badge: { text: "Volunteer Tutor", type: "emerald" },
+                badge: { text: "Volunteer", type: "emerald" },
                 title: "CCS3200 Discrete Structure",
                 date: "Jan. 2026",
                 description: "Organized and facilitated dedicated review and problem-solving workshops for freshman computer science students prior to final evaluation blocks.",
@@ -528,13 +563,12 @@ export default function AcademicPortfolio() {
                   "Revisited propositional logic, gate circuits, and structural mathematical induction.",
                   "Solved complex tracking structures across graphs, network permutations, combinatorics, and state diagrams."
                 ],
-                images: ["teaching1.jpeg"]
+                images: ["teaching1.jpeg", "teaching2.jpeg"]
               })}
             />
           </section>
 
           {/* TWO COLUMN ROW: HONORS & ORGANIZATIONS */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <section>
               <h2 className="text-lg font-medium text-neutral-900 mb-4 flex items-center gap-2 border-b border-neutral-200 pb-2">
                 <svg className="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
@@ -542,10 +576,26 @@ export default function AcademicPortfolio() {
                 </svg>
                 Honors
               </h2>
-              <PortfolioCard
+              <div className="grid grid-cols-1 gap-4">
+                <PortfolioCard
+                  title="Dean's List Award"
+                  subtitle="3rd Semester (GPA: 3.833)"
+                  date="Honoured Mar. 2026, Received -"
+                  images={["DeanList3.JPEG"]}
+                  onClick={() => openModal({
+                    id: 'hon-deans',
+                    title: "Dean's List Award",
+                    subtitle: "Faculty of Computer Science and Information Technology",
+                    date: "2025",
+                    description: "Awarded academic excellence honors consecutively during the second and third semesters at Universiti Putra Malaysia for maintaining an active outstanding GPA.",
+                    images: ["DeanList3.JPEG"]
+                  })}
+                />
+
+                <PortfolioCard
                 title="Dean's List Award"
-                subtitle="2nd & 3rd Semester"
-                date="Universiti Putra Malaysia • 2025"
+                subtitle="2nd Semester (GPA: 3.805)"
+                date="Honoured Sep 2025, Received Nov. 2026"
                 images={["upm1.JPEG"]}
                 onClick={() => openModal({
                   id: 'hon-deans',
@@ -556,6 +606,7 @@ export default function AcademicPortfolio() {
                   images: ["upm1.JPEG"]
                 })}
               />
+              </div>
             </section>
 
             <section>
@@ -580,13 +631,12 @@ export default function AcademicPortfolio() {
                 })}
               />
             </section>
-          </div>
 
         </main>
 
         {/* FOOTER */}
         <footer className="mt-20 pt-6 border-t border-neutral-200 text-center text-xs font-mono text-neutral-400">
-          <p>Curriculum Vitae &bull; Last update: 5 Jul. 2026</p>
+          <p>Last update: 6 Jul. 2026</p>
         </footer>
 
         {/* REUSABLE DYNAMIC MODAL LAYER */}
