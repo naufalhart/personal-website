@@ -327,7 +327,7 @@ export default function AcademicPortfolio() {
                 </svg>
                 github.com/naufalhart
               </a>
-              <a href="https://linkedin.com/in/naufalhartono" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors group">
+              <a href="https://www.linkedin.com/in/naufal-hartono-805a9b2a7/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors group">
                 <svg className="w-4 h-4 text-neutral-400 group-hover:text-blue-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
                 </svg>
@@ -373,7 +373,7 @@ export default function AcademicPortfolio() {
                 subtitle="Semester Exchange in Informatics and Mathematics"
                 date="Mar. 2026 – Jul. 2026"
                 description="Course taken: Quantum Computing, Information Security, Mathematics for Engineers 2, Web Technology Project"
-                images={["oth1.JPEG"]}
+                images={["oth3.jpeg"]}
                 onClick={() => openModal({
                   id: 'oth',
                   title: "OTH Regensburg, Germany",
@@ -385,7 +385,7 @@ export default function AcademicPortfolio() {
                     "Cryptography: Analyzed symmetric, asymmetric encryption protocols, and Elliptic Curve mathematics.",
                     "Linear Algebra & Calculus II: Explored technical vector space models and mathematical foundations required for quantum theory."
                   ],
-                  images: ["oth1.JPEG", "oth2.JPEG"]
+                  images: ["oth3.jpeg", "oth1.JPEG", "oth2.JPEG"]
                 })}
               />
 
@@ -431,15 +431,15 @@ export default function AcademicPortfolio() {
             <div className="grid grid-cols-1 gap-4">
               <PortfolioCard
                 badge={{ text: "Independent Article", type: "emerald" }}
-                title="What does Quantum Entanglement do to Quantum Computing"
-                date="Jul. 2026 (Ongoing)"
+                title="Experimental Analysis of Bell State Quantum Entanglement Under Quantum Hardware Noise"
+                date="Jul. 2026"
                 description="An analytical paper investigating the behavior of quantum computer state during entanglement phenomena by replicating real quantum hardware."
-                links={[{ label: "Simulation Code Available", url: "https://doi.org/10.5281/zenodo.21202071" }]}
+                links={[{ label: "Online Available", url: "https://doi.org/10.5281/zenodo.21335472" }]}
                 images={["research1.png"]}
                 onClick={() => openModal({
                   id: 'pub-quantum',
                   badge: { text: "Independent Article", type: "emerald" },
-                  title: '"What does Quantum Entanglement do to Quantum Computing"',
+                  title: '"Experimental Analysis of Bell State Quantum Entanglement Under Quantum Hardware Noise"',
                   date: "Jul. 2026",
                   description: "This independent research article provides an structured review of quantum entanglement dynamics, analyzing how Bell states, superposition, and quantum correlation act as the fundamental power source driving computational speedups in quantum hardware systems.",
                   bullets: [
@@ -447,8 +447,8 @@ export default function AcademicPortfolio() {
                     "Framework: Explores structural algorithms and state space models.",
                     "Open-access indexing available via Zenodo repository infrastructure."
                   ],
-                  links: [{ label: "DOI Digital Identifier", url: "https://doi.org/10.5281/zenodo.21202071" }],
-                  images: ["research1.png"]
+                  links: [{ label: "DOI Digital Identifier", url: "https://doi.org/10.5281/zenodo.21335472" }],
+                  images: ["research1.png", "research2.png", "research3.png", "research4.png"]
                 })}
               />
 
@@ -457,7 +457,7 @@ export default function AcademicPortfolio() {
                 title="Telecommunication and Network Technology: A Student Perspective"
                 date="Jun. 2026"
                 description="A structured set of lecture-based notes developed during my study of CND3200 (Computer Network and Communication)."
-                links={[{ label: "DOI Link", url: "https://doi.org/10.5281/zenodo.21202180" }]}
+                links={[{ label: "Online Available", url: "https://doi.org/10.5281/zenodo.21202180" }]}
                 images={["teleco1.png"]}
                 onClick={() => openModal({
                   id: 'pub-tele',
@@ -492,11 +492,11 @@ export default function AcademicPortfolio() {
               Research Experience
             </h2>
             <PortfolioCard
-              badge={{ text: "Independent Research", type: "blue" }}
+              badge={{ text: "Independent Research", type: "emerald" }}
               title="Investigation of Bell State Fidelity using IBM Quantum Hardware"
               date="Jul. 2026"
               description="Empirical project analyzing state noise and fidelity distributions on absolute quantum computer via IBM quantum simulator."
-              links={[{ label: "GitHub Repository", url: "https://github.com/naufalhart" }]}
+              links={[{ label: "GitHub Repository", url: "https://github.com/naufalhart/quantum/tree/main/What%20does%20Quantum%20Entanglement%20do%20to%20Quantum%20Computers" }, { label: "DOI Link", url: "https://doi.org/10.5281/zenodo.21327776" }]}
               images={["quantum1.png"]}
               onClick={() => openModal({
                 id: 'res-bell',
@@ -563,7 +563,7 @@ export default function AcademicPortfolio() {
                   "Revisited propositional logic, gate circuits, and structural mathematical induction.",
                   "Solved complex tracking structures across graphs, network permutations, combinatorics, and state diagrams."
                 ],
-                images: ["teaching1.jpeg", "teaching2.jpeg"]
+                images: ["teaching1.jpeg", "teaching2.JPEG"]
               })}
             />
           </section>
@@ -587,7 +587,7 @@ export default function AcademicPortfolio() {
                     title: "Dean's List Award",
                     subtitle: "Faculty of Computer Science and Information Technology",
                     date: "2025",
-                    description: "Awarded academic excellence honors consecutively during the second and third semesters at Universiti Putra Malaysia for maintaining an active outstanding GPA.",
+                    description: "Awarded academic excellence honors consecutively during the third semester at Universiti Putra Malaysia for maintaining an active outstanding GPA.",
                     images: ["DeanList3.JPEG"]
                   })}
                 />
@@ -602,7 +602,7 @@ export default function AcademicPortfolio() {
                   title: "Dean's List Award",
                   subtitle: "Faculty of Computer Science and Information Technology",
                   date: "2025",
-                  description: "Awarded academic excellence honors consecutively during the second and third semesters at Universiti Putra Malaysia for maintaining an active outstanding GPA.",
+                  description: "Awarded academic excellence honors consecutively during the second semester at Universiti Putra Malaysia for maintaining an active outstanding GPA.",
                   images: ["upm1.JPEG"]
                 })}
               />
@@ -626,7 +626,7 @@ export default function AcademicPortfolio() {
                   title: "Undergraduate Member",
                   subtitle: "IEEE Computer Society",
                   date: "Jun. 2025 – Present",
-                  description: "Affiliated student branch member engaging with computing professionals, technological standards, and international research structures in theoretical and applied computing domains.",
+                  description: "",
                   images: ["/images/ieee.jpg"]
                 })}
               />
