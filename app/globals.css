@@ -42,8 +42,31 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Pulsa cahaya yang mengalir di wire sirkuit kuantum (hero) */
+@keyframes qflow {
+  from { stroke-dashoffset: 1200; }
+  to { stroke-dashoffset: 0; }
+}
+
+.qpulse {
+  stroke-dasharray: 70 1130;
+  stroke-dashoffset: 1200;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 4px rgba(103, 232, 249, 0.9));
+  animation: qflow 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .qpulse { animation: none; opacity: 0; }
 }
