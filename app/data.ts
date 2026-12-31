@@ -68,6 +68,7 @@ export const PROFILE = {
 export const RESEARCH: PortfolioItemData[] = [
   {
     id: 'res-brin',
+    logo: { src: "/logo-brin.png", width: 800, height: 276 },
     badge: { text: "Research Position", type: "blue" },
     title: "Undergraduate Researcher",
     subtitle: "Research Center for Quantum Physics, BRIN · Serpong, Indonesia",
@@ -81,6 +82,7 @@ export const RESEARCH: PortfolioItemData[] = [
       "Analysed results and produced figures in Python with NumPy and Matplotlib.",
       "Presents research progress at the group's weekly research meeting.",
     ],
+    images: ["/brin1.jpg"],
   },
 ];
 
