@@ -18,6 +18,12 @@ export interface BulletGroup {
   items: string[];
 }
 
+export interface LogoConfig {
+  src: string;
+  width: number; // Ukuran asli file, agar ruangnya sudah disiapkan sebelum gambar dimuat
+  height: number;
+}
+
 export interface PortfolioItemData {
   id: string;
   title: string;
@@ -29,6 +35,7 @@ export interface PortfolioItemData {
   badge?: BadgeConfig;
   links?: ExternalLink[];
   images?: string[]; // Foto pertama dipakai sebagai thumbnail kartu
+  logo?: LogoConfig; // Logo institusi, tampil di atas judul
 }
 
 export const PROFILE = {
@@ -55,7 +62,7 @@ export const PROFILE = {
   github: "https://github.com/naufalhart",
   linkedin: "https://www.linkedin.com/in/naufal-hartono-805a9b2a7/",
   cv: "/cv.pdf",
-  lastUpdate: "19 Dec. 2026",
+  lastUpdate: "1 Jan. 2027",
 };
 
 export const RESEARCH: PortfolioItemData[] = [
@@ -80,6 +87,7 @@ export const RESEARCH: PortfolioItemData[] = [
 export const EDUCATION: PortfolioItemData[] = [
   {
     id: 'upm',
+    logo: { src: "/logo-upm.png", width: 569, height: 263 },
     title: "Universiti Putra Malaysia",
     subtitle: "Bachelor of Computer Science with Honours",
     date: "Oct. 2024 – Present · Expected graduation 2028",
@@ -117,6 +125,7 @@ export const EDUCATION: PortfolioItemData[] = [
   },
   {
     id: 'oth',
+    logo: { src: "/logo-oth.svg", width: 568, height: 100 },
     title: "OTH Regensburg, Germany",
     subtitle: "Exchange Semester in Informatics and Mathematics",
     date: "Mar. 2026 – Jul. 2026",
@@ -163,8 +172,9 @@ export const HONORS: PortfolioItemData[] = [
     id: 'hon-deans-3',
     title: "Dean's List Award",
     subtitle: "3rd Semester (GPA: 3.833)",
-    date: "Mar. 2026",
+    date: "Awarded Mar. 2026 · Received Dec. 2026",
     description: "Awarded by the Faculty of Computer Science and Information Technology, Universiti Putra Malaysia, for academic excellence in the third semester.",
+    images: ["/deanslist3.jpg"],
   },
   {
     id: 'hon-deans-2',

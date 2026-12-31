@@ -10,6 +10,7 @@ import {
   ORGANIZATIONS,
   HONORS,
   SKILLS,
+  type LogoConfig,
   type PortfolioItemData,
 } from './data';
 
@@ -49,6 +50,11 @@ const DocIcon = () => (
   </svg>
 );
 
+// alt kosong: nama institusinya sudah tertulis di judul tepat di bawah logo
+const InstitutionLogo = ({ logo, className }: { logo: LogoConfig; className: string }) => (
+  <img src={logo.src} alt="" width={logo.width} height={logo.height} className={`w-auto h-auto ${className}`} />
+);
+
 // ==========================================
 // 2. REUSABLE PORTFOLIO CARD COMPONENT
 // ==========================================
@@ -58,7 +64,7 @@ interface PortfolioCardProps {
 }
 
 function PortfolioCard({ item, onOpen }: PortfolioCardProps) {
-  const { title, subtitle, date, description, badge, links = [], images = [] } = item;
+  const { title, subtitle, date, description, badge, logo, links = [], images = [] } = item;
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -93,6 +99,12 @@ function PortfolioCard({ item, onOpen }: PortfolioCardProps) {
         <div className="flex-1 w-full min-w-0">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1 min-w-0">
+              {/* Tinggi baris tetap agar judul antar kartu sejajar walau rasio logonya berbeda */}
+              {logo && (
+                <div className="h-10 mb-3 flex items-center">
+                  <InstitutionLogo logo={logo} className="max-h-10 max-w-40" />
+                </div>
+              )}
               {badge && (
                 <span className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md font-mono border ${getBadgeStyles(badge.type)}`}>
                   {badge.text}
@@ -265,6 +277,7 @@ function PortfolioModal({ item, onClose }: PortfolioModalProps) {
 
           <div className="p-6 md:p-8 space-y-5">
             <div>
+              {item.logo && <InstitutionLogo logo={item.logo} className="max-h-14 max-w-56 mb-5" />}
               {item.badge && (
                 <span className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md font-mono border mb-2 ${getBadgeStyles(item.badge.type)}`}>
                   {item.badge.text}
